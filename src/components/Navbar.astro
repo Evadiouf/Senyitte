@@ -1,0 +1,129 @@
+---
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+
+const links = [
+  { href: "/a-propos", label: "À propos" },
+  { href: "/domaines", label: "Domaines" },
+  { href: "/services", label: "Services" },
+];
+const projectLinks = [
+  { href: "/projets", label: "Tous les projets" },
+  { href: "/projets/en-cours", label: "En cours" },
+  { href: "/projets/realises", label: "Réalisés" },
+];
+const projetsActive = path.startsWith("/projets");
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+    <a href="/" class="font-display text-lg font-bold tracking-tight">
+      SEN<span class="text-accent">-</span>YITTE
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
+      <a
+        href="/"
+        class:list={[
+          "relative rounded-lg px-3 py-2 text-sm font-semibold text-muted hover:bg-surface-2 hover:text-text",
+          isActive("/") && "text-text after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-accent",
+        ]}
+      >
+        Accueil
+      </a>
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class:list={[
+            "relative rounded-lg px-3 py-2 text-sm font-semibold text-muted hover:bg-surface-2 hover:text-text",
+            isActive(l.href) && "text-text after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-accent",
+          ]}
+        >
+          {l.label}
+        </a>
+      ))}
+
+      <div class="group relative">
+        <button
+          type="button"
+          class:list={[
+            "relative flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-muted hover:bg-surface-2 hover:text-text",
+            projetsActive && "text-text after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-accent",
+          ]}
+          aria-haspopup="true"
+        >
+          Projets
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="invisible absolute left-0 top-full min-w-[190px] rounded-xl border border-border bg-surface-2 p-1.5 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          {projectLinks.map((l) => (
+            <a
+              href={l.href}
+              class:list={[
+                "block rounded-lg px-3 py-2 text-sm font-medium text-text hover:bg-chip",
+                path === l.href && "bg-chip",
+              ]}
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <a
+        href="/impact"
+        class:list={[
+          "relative rounded-lg px-3 py-2 text-sm font-semibold text-muted hover:bg-surface-2 hover:text-text",
+          isActive("/impact") && "text-text after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-accent",
+        ]}
+      >
+        Impact
+      </a>
+    </nav>
+
+    <a
+      href="/contact"
+      class="hidden shrink-0 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-ink hover:brightness-110 md:inline-block"
+    >
+      Nous contacter
+    </a>
+
+    <button
+      id="nav-burger"
+      type="button"
+      class="rounded-lg border border-border p-2 text-lg md:hidden"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      ☰
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="hidden flex-col gap-1 border-t border-border bg-surface p-3 md:hidden" aria-label="Navigation mobile">
+    <a href="/" class="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-surface-2">Accueil</a>
+    {links.map((l) => (
+      <a href={l.href} class="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-surface-2">{l.label}</a>
+    ))}
+    <p class="mt-1 px-3 font-mono text-[11px] uppercase tracking-wider text-muted">Projets</p>
+    {projectLinks.map((l) => (
+      <a href={l.href} class="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-surface-2">{l.label}</a>
+    ))}
+    <a href="/impact" class="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-surface-2">Impact</a>
+    <a href="/contact" class="mt-2 rounded-lg bg-primary px-3 py-2.5 text-center text-sm font-bold text-primary-ink">Nous contacter</a>
+  </nav>
+</header>
+
+<script>
+  const burger = document.getElementById("nav-burger");
+  const menu = document.getElementById("mobile-menu");
+  burger?.addEventListener("click", () => {
+    const open = menu?.classList.contains("hidden") === false;
+    menu?.classList.toggle("hidden");
+    menu?.classList.toggle("flex");
+    burger.setAttribute("aria-expanded", String(!open));
+  });
+</script>

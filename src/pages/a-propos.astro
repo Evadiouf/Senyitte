@@ -1,0 +1,96 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+
+const pillars = [
+  {
+    problem: "Technologies importées, inadaptées au contexte local",
+    reponse: "Conception sur mesure, adaptée aux réalités africaines",
+  },
+  {
+    problem: "Manque de formation tech pour la jeunesse",
+    reponse: "Formations pratiques en robotique, IoT et IA",
+  },
+  {
+    problem: "Faible accompagnement des innovateurs locaux",
+    reponse: "Mentorat et accompagnement de projets innovants",
+  },
+];
+
+const steps = [
+  { num: "01", title: "Analyse des besoins", text: "Étude approfondie du contexte et des contraintes du projet." },
+  { num: "02", title: "Prototypage", text: "Développement et itérations rapides sur le terrain." },
+  { num: "03", title: "Intégration", text: "Mise en place de systèmes intelligents en conditions réelles." },
+  { num: "04", title: "Formation", text: "Transfert de compétences vers les équipes locales." },
+];
+---
+
+<Layout title="À propos" description="Découvrez SEN-YITTE, sa fondatrice Khady Thiam, sa mission et sa vision pour la technologie en Afrique.">
+  <PageHero
+    eyebrow="À propos"
+    title="Une startup née d'une conviction"
+    lede="L'Afrique est en pleine mutation numérique. Pourtant, peu d'acteurs locaux proposent des solutions technologiques réellement adaptées aux réalités africaines. SEN-YITTE est née de ce constat."
+    crumbs={[{ label: "À propos" }]}
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-12">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div class="reveal aspect-square rounded-[18px] shadow-[0_1px_2px_rgba(43,32,15,.05),0_16px_32px_-20px_rgba(43,32,15,.35)]" style="background:linear-gradient(160deg,#4c7d58,#2c4a35);"></div>
+      <div class="reveal">
+        <p class="mb-2 font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-accent">La fondatrice</p>
+        <h2 class="mb-4 font-display text-3xl font-semibold">Khady Thiam</h2>
+        <p class="mb-4 leading-relaxed text-muted">
+          Étudiante passionnée par les nouvelles technologies — robotique, intelligence artificielle et
+          Internet des objets. En parallèle de ses études, elle suit une formation spécialisée en robotique
+          et multiplie les certifications en IA pour renforcer ses compétences techniques et
+          entrepreneuriales.
+        </p>
+        <p class="leading-relaxed text-muted">
+          Aujourd'hui, elle représente SEN-YITTE en tant que fondatrice et principale représentante, basée à
+          Dakar, Sénégal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-12">
+    <h2 class="reveal mb-6 font-display text-3xl font-semibold">Pourquoi SEN-YITTE ?</h2>
+    <div class="reveal grid overflow-hidden rounded-2xl border border-border md:grid-cols-2">
+      <div class="border-b border-border bg-surface-2 p-4 font-mono text-[11px] uppercase tracking-wider text-muted md:border-b-0 md:border-r">Le problème</div>
+      <div class="border-b border-border bg-surface-2 p-4 font-mono text-[11px] uppercase tracking-wider text-muted">Notre réponse</div>
+      {pillars.map((p, i) => (
+        <>
+          <div class:list={["border-border bg-surface p-5 md:border-r", i < pillars.length - 1 && "border-b"]}>{p.problem}</div>
+          <div class:list={["border-border bg-surface p-5", i < pillars.length - 1 && "border-b"]}>{p.reponse}</div>
+        </>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-12">
+    <h2 class="reveal mb-3 font-display text-3xl font-semibold">Notre démarche</h2>
+    <p class="reveal mb-7 max-w-[60ch] text-muted">
+      Notre démarche couvre l'ensemble du cycle de vie d'un projet technologique, de l'idée jusqu'au
+      transfert de compétences.
+    </p>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s) => (
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <div class="mb-2.5 font-mono text-xs text-accent">{s.num}</div>
+          <h3 class="mb-1.5 font-display text-base font-semibold">{s.title}</h3>
+          <p class="text-[13.5px] text-muted">{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-12">
+    <div class="reveal rounded-2xl border border-border bg-surface p-9">
+      <p class="mb-4 max-w-[62ch] text-balance font-display text-xl italic leading-relaxed md:text-2xl">
+        « Devenir un acteur clé de la transformation digitale au Sénégal et en Afrique, en contribuant à
+        l'émergence d'une nouvelle génération d'innovateurs africains. »
+      </p>
+      <p class="font-semibold">Notre vision à long terme</p>
+    </div>
+  </section>
+</Layout>

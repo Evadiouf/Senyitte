@@ -1,0 +1,32 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  crumbs?: Crumb[];
+}
+const { eyebrow, title, lede, crumbs = [] } = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl px-6 pb-6 pt-11">
+  {crumbs.length > 0 && (
+    <p class="mb-4 font-mono text-xs text-muted">
+      <a href="/" class="hover:text-accent">Accueil</a>
+      {crumbs.map((c) => (
+        <>
+          <span class="mx-1.5 opacity-50">/</span>
+          {c.href ? <a href={c.href} class="hover:text-accent">{c.label}</a> : <span>{c.label}</span>}
+        </>
+      ))}
+    </p>
+  )}
+  <p class="reveal mb-3 font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-accent">{eyebrow}</p>
+  <h1 class="reveal mb-4 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">
+    {title}
+  </h1>
+  {lede && <p class="reveal max-w-[56ch] text-lg leading-relaxed text-muted">{lede}</p>}
+</section>

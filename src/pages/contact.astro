@@ -1,0 +1,60 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<Layout title="Contact" description="Contactez SEN-YITTE pour discuter de votre projet en robotique, IoT ou intelligence artificielle.">
+  <PageHero
+    eyebrow="Contact"
+    title="Parlons de votre projet"
+    lede="Une idée, un besoin technologique, une envie de collaborer ? Écrivez-nous."
+    crumbs={[{ label: "Contact" }]}
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-11">
+    <div class="grid gap-12 md:grid-cols-2">
+      <form id="contact-form" class="reveal grid max-w-[520px] gap-3.5">
+        <div>
+          <label class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-muted" for="name">Nom</label>
+          <input id="name" name="name" type="text" placeholder="Votre nom" class="w-full rounded-lg border border-border bg-surface-2 px-3.5 py-3 text-[14.5px] focus:outline focus:outline-2 focus:outline-primary" />
+        </div>
+        <div>
+          <label class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-muted" for="email">E-mail</label>
+          <input id="email" name="email" type="email" placeholder="vous@exemple.com" class="w-full rounded-lg border border-border bg-surface-2 px-3.5 py-3 text-[14.5px] focus:outline focus:outline-2 focus:outline-primary" />
+        </div>
+        <div>
+          <label class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-muted" for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Décrivez votre projet..." class="w-full rounded-lg border border-border bg-surface-2 px-3.5 py-3 text-[14.5px] focus:outline focus:outline-2 focus:outline-primary"></textarea>
+        </div>
+        <button type="submit" class="justify-self-start rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-ink hover:brightness-110">
+          Envoyer le message
+        </button>
+        <p id="contact-note" class="text-xs text-muted"></p>
+      </form>
+
+      <div class="reveal">
+        <div class="mb-4 flex gap-3">
+          <span class="w-20 shrink-0 pt-0.5 font-mono text-[11px] uppercase text-muted">E-mail</span>
+          <a href="mailto:contact@sen-yitte.com" class="hover:text-accent">contact@sen-yitte.com</a>
+        </div>
+        <div class="mb-4 flex gap-3">
+          <span class="w-20 shrink-0 pt-0.5 font-mono text-[11px] uppercase text-muted">Lieu</span>
+          <span>Dakar, Sénégal</span>
+        </div>
+        <div class="flex gap-3">
+          <span class="w-20 shrink-0 pt-0.5 font-mono text-[11px] uppercase text-muted">Web</span>
+          <span>www.sen-yitte.com</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("contact-form");
+    const note = document.getElementById("contact-note");
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (note) note.textContent = "Formulaire à connecter à un service d'envoi avant mise en ligne.";
+    });
+  </script>
+</Layout>

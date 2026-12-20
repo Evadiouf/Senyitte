@@ -1,0 +1,95 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<Layout title="Domaines" description="Robotique, Internet des objets et intelligence artificielle : les trois domaines d'intervention de SEN-YITTE.">
+  <PageHero
+    eyebrow="Nos domaines d'intervention"
+    title="Robotique, IoT et intelligence artificielle"
+    lede="Trois technologies, mises au service des secteurs prioritaires du continent."
+    crumbs={[{ label: "Domaines" }]}
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-11">
+    <div class="grid items-start gap-10 md:grid-cols-2">
+      <div class="reveal">
+        <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-chip text-xl">🤖</div>
+        <h2 class="mb-3 font-display text-2xl font-semibold">Robotique</h2>
+        <p class="leading-relaxed text-muted">
+          Nous développons des systèmes robotiques intelligents capables d'automatiser des tâches complexes,
+          avec des robots autonomes capables d'effectuer des inspections et de transmettre des données en
+          temps réel.
+        </p>
+      </div>
+      <div class="grid gap-3.5">
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="mb-1 font-display text-base font-semibold">Éducation</h3>
+          <p class="text-sm text-muted">Robots pédagogiques pour l'apprentissage des STEM.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="mb-1 font-display text-base font-semibold">Industrie &amp; logistique</h3>
+          <p class="text-sm text-muted">Automatisation des processus opérationnels.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="mb-1 font-display text-base font-semibold">Ports maritimes</h3>
+          <p class="text-sm text-muted">Robots autonomes d'inspection et de surveillance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-11">
+    <div class="grid items-start gap-10 md:grid-cols-2">
+      <div class="reveal">
+        <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-chip text-xl">🌐</div>
+        <h2 class="mb-3 font-display text-2xl font-semibold">Internet des objets</h2>
+        <p class="leading-relaxed text-muted">
+          Nous concevons des objets connectés permettant la collecte de données, la surveillance intelligente
+          et l'automatisation de processus.
+        </p>
+      </div>
+      <div class="grid gap-3.5">
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="mb-1 font-display text-base font-semibold">Maison intelligente</h3>
+          <p class="text-sm text-muted">Gestion énergétique et confort connecté.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="mb-1 font-display text-base font-semibold">Agriculture connectée</h3>
+          <p class="text-sm text-muted">Capteurs de sol, météo et irrigation.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="mb-1 font-display text-base font-semibold">Sécurité</h3>
+          <p class="text-sm text-muted">Surveillance intelligente des infrastructures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-11">
+    <div class="grid items-start gap-10 md:grid-cols-2">
+      <div class="reveal">
+        <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-chip text-xl">🧠</div>
+        <h2 class="mb-3 font-display text-2xl font-semibold">Intelligence artificielle</h2>
+        <p class="leading-relaxed text-muted">
+          Nous utilisons l'IA pour créer des solutions capables d'analyser des données, d'aider à la prise de
+          décision et d'automatiser des tâches à forte valeur ajoutée.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3.5">
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="font-display text-[15px] font-semibold">Santé</h3>
+        </div>
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="font-display text-[15px] font-semibold">Éducation</h3>
+        </div>
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="font-display text-[15px] font-semibold">Agriculture</h3>
+        </div>
+        <div class="reveal rounded-2xl border border-border bg-surface p-5">
+          <h3 class="font-display text-[15px] font-semibold">Finance</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

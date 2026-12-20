@@ -1,0 +1,127 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/Card.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+---
+
+<Layout title="Accueil">
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-16 md:grid-cols-[1.1fr_0.9fr] md:pt-20">
+    <div>
+      <p class="reveal mb-4 font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-accent">
+        Technologie · Innovation · Impact Africain
+      </p>
+      <h1 class="reveal mb-5 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
+        Des racines africaines, une technologie qui pousse chez nous.
+      </h1>
+      <p class="reveal mb-7 max-w-[56ch] text-lg leading-relaxed text-muted">
+        SEN-YITTE conçoit des solutions en robotique, IoT et intelligence artificielle pensées pour les
+        réalités du continent et forme la jeunesse à les construire.
+      </p>
+      <div class="reveal flex flex-wrap gap-3">
+        <a href="/services" class="rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-ink hover:brightness-110">
+          Découvrir nos services
+        </a>
+        <a href="/projets" class="rounded-xl border border-border px-6 py-3.5 text-sm font-bold hover:bg-surface-2">
+          Voir nos projets
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal relative aspect-[4/3] overflow-hidden rounded-[18px] shadow-[0_1px_2px_rgba(43,32,15,.05),0_16px_32px_-20px_rgba(43,32,15,.35)]">
+      <div
+        class="absolute inset-0"
+        style="background:
+          radial-gradient(120% 120% at 20% 15%, #4c7d58 0%, transparent 55%),
+          radial-gradient(100% 100% at 85% 80%, #c96438 0%, transparent 50%),
+          #3f6b4a;"
+      ></div>
+      <div
+        class="absolute inset-0"
+        style="background-image:linear-gradient(rgba(247,241,228,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(247,241,228,.09) 1px, transparent 1px); background-size:28px 28px;"
+      ></div>
+      <span class="node-float absolute h-2.5 w-2.5 rounded-full bg-[#F7E9C9] shadow-[0_0_0_6px_rgba(247,233,201,.18)]" style="top:22%; left:28%;"></span>
+      <span class="node-float absolute h-2.5 w-2.5 rounded-full bg-[#F7E9C9] shadow-[0_0_0_6px_rgba(247,233,201,.18)]" style="top:58%; left:62%; animation-delay:1.1s;"></span>
+      <span class="node-float absolute h-2.5 w-2.5 rounded-full bg-[#F7E9C9] shadow-[0_0_0_6px_rgba(247,233,201,.18)]" style="top:74%; left:24%; animation-delay:2.2s;"></span>
+      <span class="absolute rounded-md bg-[rgba(38,32,26,.35)] px-2.5 py-1 font-mono text-[11px] text-[#F7EFE0] backdrop-blur-[2px]" style="top:20%; left:38%;">robotique.status: actif</span>
+      <span class="absolute rounded-md bg-[rgba(38,32,26,.35)] px-2.5 py-1 font-mono text-[11px] text-[#F7EFE0] backdrop-blur-[2px]" style="top:70%; left:34%;">capteur.iot: connecté</span>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-12">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="reveal mb-2 font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-accent">Nos domaines</p>
+        <h2 class="reveal text-balance font-display text-3xl font-semibold">Trois champs d'expertise, un seul objectif</h2>
+      </div>
+      <a href="/domaines" class="reveal rounded-xl border border-border px-5 py-3 text-sm font-bold hover:bg-surface-2">
+        Tous les domaines
+      </a>
+    </div>
+    <div class="grid gap-5 md:grid-cols-3">
+      <Card icon="🤖" title="Robotique" href="/domaines">
+        Systèmes robotiques intelligents pour l'éducation, l'industrie et la surveillance portuaire.
+      </Card>
+      <Card icon="🌐" title="Internet des objets" href="/domaines">
+        Objets connectés pour la maison intelligente, l'agriculture et la sécurité des infrastructures.
+      </Card>
+      <Card icon="🧠" title="Intelligence artificielle" href="/domaines">
+        Analyse de données et aide à la décision pour la santé, l'éducation, l'agriculture et la finance.
+      </Card>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-12">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="reveal mb-2 font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-accent">Projets récents</p>
+        <h2 class="reveal text-balance font-display text-3xl font-semibold">Ce sur quoi nous travaillons</h2>
+      </div>
+      <a href="/projets" class="reveal rounded-xl border border-border px-5 py-3 text-sm font-bold hover:bg-surface-2">
+        Tous les projets
+      </a>
+    </div>
+    <div class="grid gap-5 md:grid-cols-3">
+      <ProjectCard title="Robot d'assistance pré-hospitalière" status="cours">
+        Robot autonome de prise de constantes vitales et de pré-diagnostic, pensé pour les zones à faible accès aux soins.
+      </ProjectCard>
+      <ProjectCard title="Vision par ordinateur embarquée" status="cours" gradient="linear-gradient(135deg, #B4502A, #7c351b)">
+        Intégration de modules de computer vision pour l'inspection et la reconnaissance en temps réel.
+      </ProjectCard>
+      <ProjectCard title="Formation Robotique, Codage & IA" status="fait" gradient="linear-gradient(135deg, #6b5a3f, #3a3120)">
+        Cycle de formation pratique en robotique, fabrication numérique et intelligence artificielle.
+      </ProjectCard>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-12">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div class="reveal">
+        <p class="mb-2 font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-accent">Impact</p>
+        <h2 class="mb-4 text-balance font-display text-3xl font-semibold">Former la jeunesse africaine au numérique</h2>
+        <p class="mb-6 max-w-[52ch] leading-relaxed text-muted">
+          Au-delà de la technologie, SEN-YITTE porte une mission sociale : former les jeunes, développer les
+          compétences locales et encourager la place des femmes dans la tech.
+        </p>
+        <a href="/impact" class="rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-ink hover:brightness-110">
+          Notre engagement
+        </a>
+      </div>
+      <div class="reveal rounded-2xl bg-primary p-9">
+        <p class="mb-4 text-balance font-display text-xl font-medium italic leading-relaxed text-primary-ink md:text-2xl">
+          « Nous croyons que la technologie peut devenir un véritable levier de développement pour notre société. »
+        </p>
+        <p class="text-[#DCE8DD]">— Khady Thiam, Fondatrice</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-12">
+    <CtaBand
+      title="Un projet technologique en tête ?"
+      description="Parlons de vos besoins en robotique, IoT ou intelligence artificielle."
+      ctaLabel="Nous contacter"
+      ctaHref="/contact"
+    />
+  </section>
+</Layout>

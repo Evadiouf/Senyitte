@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  status: "cours" | "fait";
+  gradient?: string;
+}
+const { title, status, gradient = "linear-gradient(135deg, #3f6b4a, #2c4a35)" } = Astro.props;
+
+const statusLabel = status === "cours" ? "En cours" : "Réalisé";
+const statusClass =
+  status === "cours"
+    ? "bg-[#E9CFAE] text-[#6B3F14]"
+    : "bg-[#CFE0CF] text-[#274C31]";
+---
+
+<div class="reveal overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_1px_2px_rgba(43,32,15,.05),0_16px_32px_-20px_rgba(43,32,15,.35)]">
+  <div
+    class="relative aspect-video bg-[length:22px_22px] bg-[image:linear-gradient(rgba(247,241,228,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(247,241,228,.08)_1px,transparent_1px)]"
+    style={`background-color:transparent; background-image:linear-gradient(rgba(247,241,228,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(247,241,228,.08) 1px, transparent 1px), ${gradient}; background-size:22px 22px, 22px 22px, cover;`}
+  >
+  </div>
+  <div class="p-5">
+    <span class:list={["mb-3 inline-block rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide", statusClass]}>
+      {statusLabel}
+    </span>
+    <h3 class="mb-2 font-display text-lg font-semibold">{title}</h3>
+    <p class="text-sm leading-relaxed text-muted"><slot /></p>
+  </div>
+</div>

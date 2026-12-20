@@ -1,0 +1,28 @@
+---
+interface Props {
+  active: "tous" | "cours" | "fait";
+}
+const { active } = Astro.props;
+
+const tabs = [
+  { key: "tous", href: "/projets", label: "Tous" },
+  { key: "cours", href: "/projets/en-cours", label: "En cours" },
+  { key: "fait", href: "/projets/realises", label: "Réalisés" },
+] as const;
+---
+
+<div class="reveal mb-2 flex gap-2">
+  {tabs.map((t) => (
+    <a
+      href={t.href}
+      class:list={[
+        "rounded-full border px-3.5 py-2 font-mono text-xs",
+        active === t.key
+          ? "border-primary bg-primary text-primary-ink"
+          : "border-border text-muted hover:bg-surface-2",
+      ]}
+    >
+      {t.label}
+    </a>
+  ))}
+</div>

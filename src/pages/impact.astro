@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+
+const engagements = [
+  { title: "Former les jeunes", text: "Aux métiers du numérique, par la pratique." },
+  { title: "Développer les compétences locales", text: "Renforcer l'autonomie technologique du territoire." },
+  { title: "Encourager l'entrepreneuriat", text: "Soutenir l'innovation au Sénégal et en Afrique." },
+  { title: "Promouvoir la diversité", text: "Notamment la place des femmes dans le secteur tech." },
+];
+---
+
+<Layout title="Impact" description="L'engagement social et la vision à long terme de SEN-YITTE pour la jeunesse africaine.">
+  <PageHero
+    eyebrow="Engagement social & vision"
+    title="La technologie comme levier de développement"
+    lede="Au-delà de la technologie, SEN-YITTE porte une forte dimension sociale."
+    crumbs={[{ label: "Impact" }]}
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-11">
+    <div class="grid gap-5 md:grid-cols-2">
+      {engagements.map((e) => (
+        <div class="reveal rounded-2xl border border-border bg-surface p-6">
+          <h3 class="mb-1.5 font-display text-lg font-semibold">{e.title}</h3>
+          <p class="text-sm text-muted">{e.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-11">
+    <div class="reveal rounded-2xl bg-primary p-9">
+      <p class="mb-4 text-balance font-display text-xl font-medium italic leading-relaxed text-primary-ink md:text-2xl">
+        « Nous voulons non seulement créer des solutions innovantes, mais aussi inspirer et former la
+        jeunesse africaine afin qu'elle devienne actrice de la transformation numérique du continent. »
+      </p>
+      <p class="text-[#DCE8DD]">— Khady Thiam, Fondatrice</p>
+    </div>
+  </section>
+</Layout>

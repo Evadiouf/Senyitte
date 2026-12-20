@@ -1,0 +1,65 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const services = [
+  {
+    icon: "⚙️",
+    title: "Développement technologique",
+    text: "Conception de solutions sur mesure en robotique, IoT et intelligence artificielle, de l'analyse du besoin au déploiement.",
+    cta: "Demander un devis",
+  },
+  {
+    icon: "🎓",
+    title: "Formations pratiques",
+    text: "Ateliers en robotique, IoT et intelligence artificielle, pour entreprises et particuliers, orientés pratique et projets concrets.",
+    cta: "Réserver une session",
+  },
+  {
+    icon: "🤝",
+    title: "Accompagnement de projets",
+    text: "Support technique et stratégique pour porter un projet innovant de l'idée au prototype fonctionnel.",
+    cta: "En discuter",
+  },
+  {
+    icon: "🌱",
+    title: "Mentorat jeunesse",
+    text: "Encadrement des jeunes passionnés de technologie, pour transformer une passion en compétence, puis en projet.",
+    cta: "Rejoindre le programme",
+  },
+];
+---
+
+<Layout title="Services" description="Développement technologique, formations pratiques, accompagnement de projets et mentorat jeunesse.">
+  <PageHero
+    eyebrow="Nos services"
+    title="De l'idée au transfert de compétences"
+    lede="Nous accompagnons entreprises, institutions et particuliers dans la réalisation de leurs projets technologiques sur mesure."
+    crumbs={[{ label: "Services" }]}
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-11">
+    <div class="grid gap-5 md:grid-cols-2">
+      {services.map((s) => (
+        <div class="reveal rounded-2xl border border-border bg-surface p-6 shadow-[0_1px_2px_rgba(43,32,15,.05),0_16px_32px_-20px_rgba(43,32,15,.35)]">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-chip text-xl">{s.icon}</div>
+          <h3 class="mb-2 font-display text-lg font-semibold">{s.title}</h3>
+          <p class="mb-3.5 text-sm leading-relaxed text-muted">{s.text}</p>
+          <a href="/contact" class="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline">
+            {s.cta} →
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl border-t border-border px-6 py-11">
+    <CtaBand
+      title="Prêt à démarrer un projet ?"
+      description="Décrivez-nous votre besoin, nous revenons vers vous rapidement."
+      ctaLabel="Nous contacter"
+      ctaHref="/contact"
+    />
+  </section>
+</Layout>
